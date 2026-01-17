@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Protein Project - 20g Protein Cupcakes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: #0d0d0d;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid #ff4400;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: #ff4400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .cart-icon {
+            cursor: pointer;
+            font-size: 1.8rem;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff4400;
+            color: #000;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 2rem;
+            background: 
+                linear-gradient(rgba(13, 13, 13, 0.7), rgba(13, 13, 13, 0.9)),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><text x="10" y="50" font-size="60" fill="%23ff4400" opacity="0.05" font-family="Arial Black">PP</text></svg>');
+            background-size: cover;
+            position: relative;
+        }
+
+        .hero::before {
+            content: 'PROTEIN';
+            position: absolute;
+            top: 20%;
+            left: -5%;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 15rem;
+            color: #ff4400;
+            opacity: 0.03;
+            transform: rotate(-15deg);
+            font-weight: 900;
+            letter-spacing: 20px;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 6rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            text-shadow: 
+                3px 3px 0 #ff4400,
+                6px 6px 0 #000;
+        }
+
+        .subtitle {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: #ff4400;
+            letter-spacing: 6px;
+            margin-bottom: 2rem;
+        }
+
+        .protein-badge {
+            display: inline-block;
+            background: #ff4400;
+            color: #000;
+            padding: 1.5rem 3rem;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin: 2rem 0;
+            letter-spacing: 4px;
+            transform: skew(-5deg);
+            box-shadow: 5px 5px 0 #000;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: #999;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Flavors Section */
+        .flavors-section {
+            padding: 6rem 2rem;
+            background: #0d0d0d;
+            position: relative;
+        }
+
+        .flavors-section::before {
+            content: 'FLAVORS';
+            position: absolute;
+            top: 10%;
+            right: -5%;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 12rem;
+            color: #ff4400;
+            opacity: 0.03;
+            transform: rotate(90deg);
+            letter-spacing: 10px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4.5rem;
+            color: #fff;
+            margin-bottom: 4rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 #ff4400;
+        }
+
+        .flavors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .flavor-card {
+            background: #1a1a1a;
+            border: 3px solid #333;
+            padding: 0;
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .flavor-image {
+            width: 100%;
+            height: 250px;
+            background: #0d0d0d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #333;
+        }
+
+        .flavor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .flavor-card:hover .flavor-image img {
+            transform: scale(1.1);
+        }
+
+        .flavor-content {
+            padding: 2.5rem;
+        }
+
+        .flavor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #ff4400;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .flavor-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .flavor-card:hover {
+            border-color: #ff4400;
+            transform: translateY(-5px);
+        }
+
+        .flavor-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .flavor-name {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: #ff4400;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .flavor-description {
+            color: #aaa;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #ff4400;
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: skew(-3deg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-to-cart::after {
+            content: '💪';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background: #fff;
+            transform: skew(-3deg) translateY(-2px);
+            box-shadow: 3px 3px 0 #ff4400;
+            padding-right: 3rem;
+        }
+
+        .add-to-cart:hover::after {
+            right: 15px;
+            opacity: 1;
+        }
+
+        .add-to-cart:active {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: skew(-3deg) translateX(0); }
+            25% { transform: skew(-3deg) translateX(-5px); }
+            75% { transform: skew(-3deg) translateX(5px); }
+        }
+
+        .nutrition-btn {
+            width: 100%;
+            background: #333;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 0.8rem 2rem;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .nutrition-btn:hover {
+            background: #ff4400;
+            color: #000;
+            border-color: #ff4400;
+        }
+
+        .nutrition-info {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #0d0d0d;
+            margin-top: 1rem;
+            border-left: 3px solid #ff4400;
+        }
+
+        .nutrition-info.active {
+            max-height: 400px;
+            padding: 1rem;
+        }
+
+        .nutrition-info h4 {
+            font-family: 'Bebas Neue', cursive;
+            color: #ff4400;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .nutrition-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .nutrition-row:last-child {
+            border-bottom: none;
+        }
+
+        .nutrition-row span:last-child {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: #1a1a1a;
+            border-left: 3px solid #ff4400;
+            padding: 2rem;
+            transition: right 0.3s ease;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #333;
+        }
+
+        .cart-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: #ff4400;
+            letter-spacing: 3px;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #0d0d0d;
+            margin-bottom: 1rem;
+            border: 1px solid #333;
+        }
+
+        .cart-item-info h4 {
+            font-family: 'Bebas Neue', cursive;
+            color: #ff4400;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .cart-item-info p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .qty-btn:hover {
+            background: #ff4400;
+            color: #000;
+        }
+
+        .cart-total {
+            border-top: 2px solid #ff4400;
+            padding-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .cart-total-amount {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: #ff4400;
+            letter-spacing: 2px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #ff4400;
+            color: #000;
+            border: none;
+            padding: 1.2rem;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transform: skew(-3deg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .checkout-btn::before {
+            content: '📱';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: #fff;
+            padding-left: 3rem;
+        }
+
+        .checkout-btn:hover::before {
+            left: 15px;
+            opacity: 1;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #666;
+            padding: 3rem 0;
+            font-size: 1.1rem;
+        }
+
+        .empty-cart::before {
+            content: '🛒';
+            display: block;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .flavor-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4400;
+            color: #000;
+            padding: 0.3rem 0.8rem;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transform: rotate(15deg);
+            box-shadow: 2px 2px 0 #000;
+            z-index: 10;
+        }
+
+        .fun-fact {
+            background: rgba(255, 68, 0, 0.1);
+            border-left: 3px solid #ff4400;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #999;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            nav {
+                padding: 1rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">THE PROTEIN PROJECT</div>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>THE PROTEIN PROJECT</h1>
+            <p class="subtitle">STREET FUEL FOR CHAMPIONS</p>
+            <div class="protein-badge">20G PROTEIN</div>
+            <p class="hero-tagline">NO COMPROMISE. PURE POWER.</p>
+        </div>
+    </div>
+
+    <div class="flavors-section">
+        <h2 class="section-title">Choose Your Weapon</h2>
+        <div class="flavors-grid">
+            <!-- Coffee Rush -->
+            <div class="flavor-card">
+                <div class="flavor-badge">BESTSELLER</div>
+                <div class="flavor-image">
+                    <!-- Replace this URL with your Coffee Rush image -->
+                    <img src="https://lovingitvegan.com/wp-content/uploads/2017/06/Vegan-coffee-cupcakes-4.jpg" alt="Coffee Rush">
+                </div>
+                <div class="flavor-content">
+                    <div class="flavor-icon">☕</div>
+                    <h3 class="flavor-name">Coffee Rush</h3>
+                    <p class="flavor-description">Bold espresso shot meets protein power. Pre-workout energy that hits different. For those who grind before they shine.</p>
+                    <div class="price"><span style="text-decoration: line-through; color: #666; font-size: 1.5rem;">₹120</span> ₹89</div>
+                    <button class="add-to-cart" onclick="addToCart('Coffee Rush', 89)">Add to Cart</button>
+                    <button class="nutrition-btn" onclick="toggleNutrition(0)">Nutrition Facts</button>
+                    <div class="nutrition-info" id="nutrition0">
+                        <h4>Nutritional Information (per cupcake)</h4>
+                        <div class="nutrition-row"><span>Calories:</span><span>280 kcal</span></div>
+                        <div class="nutrition-row"><span>Protein:</span><span>20g</span></div>
+                        <div class="nutrition-row"><span>Carbs:</span><span>28g</span></div>
+                        <div class="nutrition-row"><span>Fat:</span><span>8g</span></div>
+                        <div class="nutrition-row"><span>Fiber:</span><span>3g</span></div>
+                    </div>
+                    <div class="fun-fact">💡 Fun Fact: Contains natural caffeine equivalent to half a cup of coffee!</div>
+                </div>
+            </div>
+
+            <!-- Walnut Crush -->
+            <div class="flavor-card">
+                <div class="flavor-badge">OMEGA-3</div>
+                <div class="flavor-image">
+                    <!-- Replace this URL with your Walnut Crush image -->
+                    <img src="https://www.thetasteofkosher.com/wp-content/uploads/2019/02/chocolate_walnut_muffins.jpg" alt="Walnut Crush">
+                </div>
+                <div class="flavor-content">
+                    <div class="flavor-icon">🌰</div>
+                    <h3 class="flavor-name">Walnut Crush</h3>
+                    <p class="flavor-description">Packed with crunch and muscle fuel. Omega-3s and protein collide. Raw strength in every bite.</p>
+                    <div class="price"><span style="text-decoration: line-through; color: #666; font-size: 1.5rem;">₹130</span> ₹95</div>
+                    <button class="add-to-cart" onclick="addToCart('Walnut Crush', 95)">Add to Cart</button>
+                    <button class="nutrition-btn" onclick="toggleNutrition(1)">Nutrition Facts</button>
+                    <div class="nutrition-info" id="nutrition1">
+                        <h4>Nutritional Information (per cupcake)</h4>
+                        <div class="nutrition-row"><span>Calories:</span><span>310 kcal</span></div>
+                        <div class="nutrition-row"><span>Protein:</span><span>20g</span></div>
+                        <div class="nutrition-row"><span>Carbs:</span><span>26g</span></div>
+                        <div class="nutrition-row"><span>Fat:</span><span>12g</span></div>
+                        <div class="nutrition-row"><span>Fiber:</span><span>4g</span></div>
+                    </div>
+                    <div class="fun-fact">💡 Fun Fact: Packed with brain-boosting omega-3 fatty acids for mental gains!</div>
+                </div>
+            </div>
+
+            <!-- Chocochips -->
+            <div class="flavor-card">
+                <div class="flavor-badge">CLASSIC</div>
+                <div class="flavor-image">
+                    <!-- Replace this URL with your Chocochips image -->
+                    <img src="https://i0.wp.com/smittenkitchen.com/wp-content/uploads/2022/05/double-chocolate-chip-muffins-3-scaled.jpg?fit=1200%2C800&ssl=1" alt="Chocochips">
+                </div>
+                <div class="flavor-content">
+                    <div class="flavor-icon">🍫</div>
+                    <h3 class="flavor-name">Chocochips</h3>
+                    <p class="flavor-description">Classic chocolate loaded with gains. Pure indulgence without the guilt. Cheat meal that counts as a win.</p>
+                    <div class="price"><span style="text-decoration: line-through; color: #666; font-size: 1.5rem;">₹125</span> ₹89</div>
+                    <button class="add-to-cart" onclick="addToCart('Chocochips', 89)">Add to Cart</button>
+                    <button class="nutrition-btn" onclick="toggleNutrition(2)">Nutrition Facts</button>
+                    <div class="nutrition-info" id="nutrition2">
+                        <h4>Nutritional Information (per cupcake)</h4>
+                        <div class="nutrition-row"><span>Calories:</span><span>280 kcal</span></div>
+                        <div class="nutrition-row"><span>Protein:</span><span>20g</span></div>
+                        <div class="nutrition-row"><span>Carbs:</span><span>34.2g</span></div>
+                        <div class="nutrition-row"><span>Fat:</span><span>6.4g</span></div>
+                        <div class="nutrition-row"><span>Fiber:</span><span>6.4g</span></div>
+                    </div>
+                    <div class="fun-fact">💡 Fun Fact: Dark chocolate chips contain antioxidants that support recovery!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <div class="cart-title">Your Cart</div>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">Your cart is empty</div>
+        </div>
+        <div class="cart-total" id="cartTotal" style="display: none;">
+            <div class="cart-total-amount">
+                <span>TOTAL:</span>
+                <span id="totalAmount">₹0</span>
+            </div>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" style="display: none;" onclick="checkout()">Order on WhatsApp</button>
+    </div>
+
+    <script>
+        let cart = [];
+        const WHATSAPP_NUMBER = '917042969100'; // Replace with your actual WhatsApp number
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            
+            updateCart();
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const totalAmount = document.getElementById('totalAmount');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+                cartTotal.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+            
+            cartTotal.style.display = 'block';
+            checkoutBtn.style.display = 'block';
+            
+            let total = 0;
+            let html = '';
+            
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>₹${item.price}</p>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = html;
+            totalAmount.textContent = `₹${total}`;
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            let message = '🔥 *NEW ORDER - THE PROTEIN PROJECT* 🔥\n\n';
+            message += '━━━━━━━━━━━━━━━━━━━\n';
+            
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `💪 *${item.name}*\n`;
+                message += `   Quantity: ${item.quantity}\n`;
+                message += `   Price: ₹${itemTotal}\n\n`;
+            });
+            
+            message += '━━━━━━━━━━━━━━━━━━━\n';
+            message += `*TOTAL: ₹${total}*\n\n`;
+            message += '📍 Please confirm delivery address and payment method.';
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+            
+            setTimeout(() => {
+                cart = [];
+                updateCart();
+                toggleCart();
+            }, 1000);
+        }
+
+        function toggleNutrition(index) {
+            const nutritionInfo = document.getElementById('nutrition' + index);
+            nutritionInfo.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
